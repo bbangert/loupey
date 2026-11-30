@@ -10,7 +10,8 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# Pin Erlang/Elixir versions in one place (the repo has no .tool-versions/mise.toml).
+# Pin Erlang/Elixir versions. mise.toml pins the same pair for local and
+# devcontainer use; keep the two in sync.
 env:
   ELIXIR_VERSION: "1.19.5"
   OTP_VERSION: "28.3"

@@ -1,0 +1,6 @@
+# Toolchain pin for local/devcontainer use (`mise install`). CI pins the same
+# pair in .github/workflows/ci.yml (env ELIXIR_VERSION / OTP_VERSION); keep
+# the two in sync.
+[tools]
+erlang = "28.3"
+elixir = "1.19.5-otp-28"
