@@ -5,7 +5,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=C.UTF-8
 
 # Install system dependencies. libhidapi-dev / libusb-1.0-0-dev are needed to
-# build the `hid` NIF that talks to the Loupedeck device.
+# build the `hid` NIF that talks to the Loupedeck device. fontconfig and a
+# font package are needed for button-label rendering (Image.Text uses the
+# system default font; the base image ships none).
 RUN apt-get update && apt-get install -y \
     build-essential \
     automake \
@@ -21,6 +23,8 @@ RUN apt-get update && apt-get install -y \
     libhidapi-dev \
     libusb-1.0-0-dev \
     libudev-dev \
+    fontconfig \
+    fonts-dejavu-core \
     inotify-tools \
     sudo \
     && rm -rf /var/lib/apt/lists/*
