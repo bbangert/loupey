@@ -38,7 +38,7 @@ defmodule Loupey.MixProject do
       # Device communication
       {:circuits_uart, "~> 1.5"},
       {:hid, github: "lawik/hid"},
-      {:image, "~> 0.73.0"},
+      {:image, "~> 0.75.0"},
 
       # Home Assistant
       {:hassock, "~> 0.4.0"},
