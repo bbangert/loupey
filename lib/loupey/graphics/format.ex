@@ -23,11 +23,9 @@ defmodule Loupey.Graphics.Format do
   def to_device_format(image, :jpeg_flipped), do: to_jpeg_flipped(image)
   def to_device_format(image, :rgb888), do: to_rgb888(image)
 
-  @doc """
-  Convert a Vix image to RGB565 little-endian binary.
-  """
+  # Convert a Vix image to RGB565 little-endian binary.
   @spec to_rgb565(Vips.Image.t()) :: binary()
-  def to_rgb565(image) do
+  defp to_rgb565(image) do
     image
     |> Image.flatten!()
     |> Vips.Image.write_to_binary()
@@ -57,11 +55,9 @@ defmodule Loupey.Graphics.Format do
     |> to_jpeg(quality)
   end
 
-  @doc """
-  Convert a Vix image to raw RGB888 binary.
-  """
+  # Convert a Vix image to raw RGB888 binary.
   @spec to_rgb888(Vips.Image.t()) :: binary()
-  def to_rgb888(image) do
+  defp to_rgb888(image) do
     image
     |> Image.flatten!()
     |> Vips.Image.write_to_binary()

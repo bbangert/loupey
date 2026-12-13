@@ -16,11 +16,9 @@ defmodule Loupey.Graphics.Color do
     |> Enum.map(&(&1 |> Enum.join() |> String.to_integer(16)))
   end
 
-  @doc """
-  Convert an `[r, g, b]` list to a single RGB565 little-endian binary.
-  """
+  # Convert an `[r, g, b]` list to a single RGB565 little-endian binary.
   @spec rgb_to_rgb565([integer(), ...]) :: <<_::16>>
-  def rgb_to_rgb565([r, g, b]) do
+  defp rgb_to_rgb565([r, g, b]) do
     color = (r >>> 3) <<< 11 ||| (g >>> 2) <<< 5 ||| b >>> 3
     <<color::little-16>>
   end

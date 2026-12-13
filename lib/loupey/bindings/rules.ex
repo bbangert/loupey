@@ -119,15 +119,13 @@ defmodule Loupey.Bindings.Rules do
 
   defp build_event_context(_event), do: %{}
 
-  @doc """
-  Enrich event context with control dimensions for touch calculations.
-  """
+  # Enrich event context with control dimensions for touch calculations.
   @spec enrich_event_context(map(), Loupey.Device.Control.t() | nil) :: map()
-  def enrich_event_context(context, %{display: %{width: w, height: h}}) do
+  defp enrich_event_context(context, %{display: %{width: w, height: h}}) do
     Map.merge(context, %{strip_width: w, strip_height: h, control_width: w, control_height: h})
   end
 
-  def enrich_event_context(context, _control), do: context
+  defp enrich_event_context(context, _control), do: context
 
   defp resolve_instructions(instructions, entity_state) do
     Map.new(instructions, &resolve_instruction(&1, entity_state))

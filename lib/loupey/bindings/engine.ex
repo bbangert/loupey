@@ -255,10 +255,8 @@ defmodule Loupey.Bindings.Engine do
       control = Spec.find_control(state.spec, control_id)
       bindings = Map.get(layout.bindings, control_id, [])
 
-      bindings
-      |> Enum.with_index()
-      |> Enum.reduce(state, fn {binding, idx}, acc ->
-        process_binding_input(binding, idx, event, acc, control)
+      Enum.reduce(bindings, state, fn binding, acc ->
+        process_binding_input(binding, event, acc, control)
       end)
     else
       state
@@ -273,14 +271,14 @@ defmodule Loupey.Bindings.Engine do
 
   defp maybe_flush_pending_touch(_event, state), do: state
 
-  defp process_binding_input(binding, binding_idx, event, state, control) do
+  defp process_binding_input(binding, event, state, control) do
     # For backward compat: if binding has entity_id, pass its state
     entity_state =
       if binding.entity_id, do: Map.get(state.entity_states, binding.entity_id)
 
     case Rules.match_input(event, binding, entity_state, control) do
       {:actions, rule, action_list} ->
-        fire_input_animations(state, binding, binding_idx, event, rule)
+        fire_input_animations(state, binding, event, rule)
         Enum.reduce(action_list, state, &execute_action(&1, event, &2))
 
       :no_match ->
@@ -293,11 +291,11 @@ defmodule Loupey.Bindings.Engine do
   # API is `cast/2`, so a missing/dead Ticker is a silent no-op —
   # safe to call eagerly. We use `:event_one_shot` to distinguish
   # from output-rule on_enter for future stats / debug.
-  defp fire_input_animations(_state, _binding, _idx, _event, %InputRule{animations: []}), do: :ok
+  defp fire_input_animations(_state, _binding, _event, %InputRule{animations: []}), do: :ok
 
-  defp fire_input_animations(state, binding, binding_idx, event, %InputRule{animations: kfs}) do
+  defp fire_input_animations(state, binding, event, %InputRule{animations: kfs}) do
     control_id = event_control_id(event)
-    base = base_for_input_animation(state, binding, binding_idx)
+    base = base_for_input_animation(state, binding)
 
     Enum.each(kfs, fn kf ->
       Ticker.start_animation(state.device_id, control_id, :event_one_shot, kf, base)
@@ -305,11 +303,10 @@ defmodule Loupey.Bindings.Engine do
   end
 
   # The Ticker needs a base layer to render the animation over —
-  # resolve from THIS binding (the one whose input rule fired), at
-  # its actual `binding_idx`. Falls back to `%{}` if the binding
+  # resolve from THIS binding (the one whose input rule fired). Falls back to `%{}` if the binding
   # itself doesn't currently match an output rule, which is rare
   # since most bindings ship a `when: true` fallback.
-  defp base_for_input_animation(state, binding, _binding_idx) do
+  defp base_for_input_animation(state, binding) do
     entity_state = if binding.entity_id, do: Map.get(state.entity_states, binding.entity_id)
 
     case Rules.match_output(binding, entity_state) do

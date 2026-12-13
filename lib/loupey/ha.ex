@@ -40,11 +40,9 @@ defmodule Loupey.HA do
   @doc "Disconnect from Home Assistant."
   def disconnect, do: Loupey.HA.Supervisor.disconnect()
 
-  @doc """
-  Check if the HA connection process is running. It may still be
-  connecting or authenticating; see `ready?/0`.
-  """
-  def connected?, do: Loupey.HA.Supervisor.connected?()
+  # Check if the HA connection process is running. It may still be
+  # connecting or authenticating; see `ready?/0`.
+  defp connected?, do: Loupey.HA.Supervisor.connected?()
 
   @doc """
   Check if HA is connected, authenticated and the entity cache is in sync

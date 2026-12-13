@@ -20,7 +20,7 @@ defmodule Loupey.HA.Events do
     token (hassock then stops retrying)
 
   `ready?/1` says whether the cache is currently in sync with HA, as
-  opposed to `Loupey.HA.connected?/0`, which only says the connection
+  opposed to `Loupey.HA.Supervisor.connected?/0`, which only says the connection
   process is running (since hassock 0.3 it connects and authenticates in
   the background, so a running process may never get to `:ready`).
 

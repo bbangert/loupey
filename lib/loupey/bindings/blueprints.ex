@@ -24,11 +24,9 @@ defmodule Loupey.Bindings.Blueprints do
     |> Enum.flat_map(&load_metadata/1)
   end
 
-  @doc """
-  Load a blueprint by its ID (filename without extension).
-  """
+  # Load a blueprint by its ID (filename without extension).
   @spec get(String.t()) :: {:ok, map()} | {:error, term()}
-  def get(id) do
+  defp get(id) do
     path = Path.join(@blueprints_dir, "#{id}.yaml")
     YamlParser.load_blueprint(path)
   end
