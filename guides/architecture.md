@@ -318,9 +318,9 @@ DeviceServer → Device (display updates)
 | `Bindings.Rules` | Rule matching | `match_input/4`, `match_output/2` |
 | `Bindings.LayoutEngine` | Layout rendering | `switch_layout/4`, `render_layout/3`, `render_for_entity/4`, `clear_all/1` |
 | `Bindings.YamlParser` | YAML ↔ struct conversion | `parse_binding/1`, `load_binding/2`, `parse_blueprint/1`, `instantiate_blueprint/2` |
-| `Bindings.Blueprints` | Blueprint management | `list/0`, `get/1`, `instantiate/2` |
-| `Graphics.Color` | Color parsing and RGB565 conversion | `parse/1`, `rgb_to_rgb565/1`, `rgb_binary_to_rgb565/1` |
-| `Graphics.Format` | Vix image → device format | `to_device_format/2`, `to_rgb565/1`, `to_jpeg/1` |
+| `Bindings.Blueprints` | Blueprint management | `list/0`, `instantiate/2` |
+| `Graphics.Color` | Color parsing and RGB565 conversion | `parse/1`, `rgb_binary_to_rgb565/1` |
+| `Graphics.Format` | Vix image → device format | `to_device_format/2`, `to_jpeg/2` |
 | `Graphics.Renderer` | Compositing pipeline | `render_frame/2`, `render_solid/2` |
 | `HA.Messages` | HA WebSocket protocol | `parse/1`, `encode_auth/1`, `encode_subscribe/2`, `encode_service_call/2` |
 | `Profiles` | Profile context (DB + conversion) | `to_core_profile/1`, CRUD functions |
