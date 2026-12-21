@@ -24,11 +24,25 @@ defmodule Loupey.Bindings.Blueprints do
     |> Enum.flat_map(&load_metadata/1)
   end
 
-  # Load a blueprint by its ID (filename without extension).
+  # Load a blueprint by its ID (filename without extension). The ID comes
+  # from the client (the blueprint picker form), so it is only accepted if
+  # it names a file shipped in the blueprints directory; anything else,
+  # such as "../" segments, is rejected before a path is built from it.
   @spec get(String.t()) :: {:ok, map()} | {:error, term()}
   defp get(id) do
-    path = Path.join(@blueprints_dir, "#{id}.yaml")
-    YamlParser.load_blueprint(path)
+    if id in ids() do
+      path = Path.join(@blueprints_dir, "#{id}.yaml")
+      YamlParser.load_blueprint(path)
+    else
+      {:error, :unknown_blueprint}
+    end
+  end
+
+  defp ids do
+    @blueprints_dir
+    |> File.ls!()
+    |> Enum.filter(&String.ends_with?(&1, ".yaml"))
+    |> Enum.map(&Path.rootname/1)
   end
 
   @doc """
