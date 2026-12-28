@@ -118,6 +118,10 @@ defmodule Loupey.Bindings.YamlParser do
   Load and parse a blueprint from a YAML file.
   """
   @spec load_blueprint(String.t()) :: {:ok, map()} | {:error, term()}
+  # `path` must be a trusted path: `Loupey.Bindings.Blueprints` only passes
+  # files from its own blueprints directory and validates client-supplied
+  # blueprint IDs before building one.
+  # sobelow_skip ["Traversal.FileModule"]
   def load_blueprint(path) do
     case File.read(path) do
       {:ok, contents} -> parse_blueprint(contents)
@@ -136,6 +140,8 @@ defmodule Loupey.Bindings.YamlParser do
 
   """
   @spec load_binding(String.t(), map(), keyword()) :: {:ok, Binding.t()} | {:error, term()}
+  # `path` must be a trusted path; no client input reaches this function.
+  # sobelow_skip ["Traversal.FileModule"]
   def load_binding(path, variables \\ %{}, opts \\ []) do
     case File.read(path) do
       {:ok, contents} ->
