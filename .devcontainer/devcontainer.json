@@ -1,0 +1,48 @@
+{
+  "name": "Loupey",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  // Device access: the Loupedeck is a UART (/dev/ttyACM*, group dialout) and
+  // the Stream Deck is /dev/hidraw*. /dev is bind-mounted so hot-plugged
+  // devices show up, --privileged lifts the device cgroup filter for them,
+  // and --group-add=18 is the HOST's dialout GID (Fedora/Bluefin; Ubuntu's
+  // is 20) so the ttyACM nodes are writable. Adjust 18 on other hosts.
+  "runArgs": [
+    "--network=host",
+    "--privileged",
+    "--group-add=18",
+    "--volume=/dev:/dev"
+  ],
+  "remoteUser": "ubuntu",
+  "containerUser": "ubuntu",
+  "mounts": [
+    "source=claude-code-home,target=/home/ubuntu/.claude,type=volume"
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "remoteEnv": {
+    // Keep container builds apart from the host's _build/dev: the NIFs
+    // (hid, circuits_uart, exqlite) link against different system libraries.
+    "MIX_BUILD_ROOT": "_build/devcontainer",
+    "PATH": "/home/ubuntu/.local/share/mise/shims:${containerEnv:PATH}",
+    "SHELL": "/bin/zsh"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "elixir-lsp.elixir-ls",
+        "phoenixframework.phoenix",
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}
